@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stopwatch Dashboard</title>
+<style>
+body{font-family:Arial;background:#e0f2fe;padding:25px;text-align:center}
+main{max-width:430px;margin:auto;background:white;padding:30px;border-radius:14px}
+#display{font-size:55px;font-weight:bold;margin:25px 0}
+button{padding:12px 20px;margin:5px;background:#0284c7;color:white;border:0;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Stopwatch Dashboard</h1>
+<div id="display">00:00.00</div>
+<button id="start">Start</button>
+<button id="pause">Pause</button>
+<button id="reset">Reset</button>
+</main>
+<script>
+const display=document.getElementById("display");
+let startTime=0;
+let elapsed=0;
+let timer=null;
+
+function render(){
+const ms=elapsed;
+const minutes=Math.floor(ms/60000);
+const seconds=Math.floor(ms%60000/1000);
+const centiseconds=Math.floor(ms%1000/10);
+display.textContent=
+String(minutes).padStart(2,"0")+":"+
+String(seconds).padStart(2,"0")+"."+
+String(centiseconds).padStart(2,"0");
+}
+document.getElementById("start").onclick=()=>{
+if(timer!==null)return;
+startTime=performance.now()-elapsed;
+timer=setInterval(()=>{
+elapsed=performance.now()-startTime;
+render();
+},20);
+};
+document.getElementById("pause").onclick=()=>{
+if(timer===null)return;
+clearInterval(timer);
+timer=null;
+elapsed=performance.now()-startTime;
+render();
+};
+document.getElementById("reset").onclick=()=>{
+clearInterval(timer);
+timer=null;
+elapsed=0;
+render();
+};
+</script>
+</main>
+</body>
+</html>
