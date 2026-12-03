@@ -10,3 +10,5 @@ A simple stopwatch for measuring time.
 
 ## Purpose
 To help users measure activity duration.
+## Usage
+Start the stopwatch to measure elapsed time and reset it when needed.
