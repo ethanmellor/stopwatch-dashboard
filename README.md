@@ -14,3 +14,5 @@ To help users measure activity duration.
 Start the stopwatch to measure elapsed time and reset it when needed.
 ## Example
 Measure the time required to complete a short exercise.
+## Project Goals
+Provide a straightforward way to measure elapsed time.
