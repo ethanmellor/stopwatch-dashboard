@@ -21,3 +21,5 @@ Provide a straightforward way to measure elapsed time.
 - Convenient time tracking
 ## Future Improvements
 - Add lap time recording.
+## Testing Checklist
+- [ ] Verify elapsed time and reset behavior.
